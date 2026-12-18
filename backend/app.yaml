@@ -1,0 +1,16 @@
+# Google App Engine – Python 3.11 standard environment
+runtime: python311
+service: diya-hr-management-system-project
+entrypoint: gunicorn -b :$PORT main:app --timeout 120
+
+env_variables:
+  FLASK_ENV: production
+  BQ_DATASET: hr_management_project
+  BQ_TABLE: employee_data
+  GOOGLE_CLOUD_PROJECT: tt-labs-001
+  # Override in GCP Console → App Engine → Settings if needed
+  # CORS_ORIGINS=https://YOUR-PROJECT-ID.uc.r.appspot.com
+
+automatic_scaling:
+  min_instances: 0
+  max_instances: 5
